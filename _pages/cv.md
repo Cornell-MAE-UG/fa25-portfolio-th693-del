@@ -8,8 +8,7 @@ permalink: /cv/
 [Download my CV]({{ "/assets/CV.pdf" | relative_url }}) in PDF format.
 
 
-**Email:** [th693@cornell.edu](mailto:th693@cornell.edu) | | | **Phone:** +123 456 7890
-
+**Email:** [t_higgins28@yahoo.com](mailto:t_higgins28@yahoo.com) | | | **Phone:** 602 471 8077
 ---
 
 #### Objective
@@ -19,7 +18,7 @@ Aspiring engineering student with a strong foundation in.... Passionate about ..
 
 #### Education
 - **Cornell University**  
-  *Bachelor of Science in Biomedical Engineering*  
+  *Bachelor of Science in Mechanical Engineering*  
   GPA: 3.8/4.0 | Graduation: May, 2028
 
 - **Chaparral High School**  
@@ -29,8 +28,8 @@ Aspiring engineering student with a strong foundation in.... Passionate about ..
 ---
 
 #### Skills
-- **Software:** SolidWorks  
-- **Programming:** Python  
+- **Software:** SolidWorks, OnShape, Fusion, Ansys
+- **Programming:** Python, MatLab 
 - **Tools:** 3D Printing  
 
 ---
