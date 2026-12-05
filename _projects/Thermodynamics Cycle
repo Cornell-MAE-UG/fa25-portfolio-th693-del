@@ -13,6 +13,53 @@ Condensor Pressure at \(50^\circ\) is 13.02 bar.
 <br>
 Compressor Ratio \(r_p=\frac{P_{condensor}}{P_{evaporator}}=\frac{13.02\,bar}{3.73\,bar}=3.491\)<br> This value is a little smaller, but around the same range as for R-134a.
 $$$$
+
+$$
+\begin{array}{l|c|c|c|c|c|r}
+\textbf{State} & \textbf{P (bar)} & \textbf{T (°C)}& \textbf{Phase} & \textbf{h (\(\frac{kJ}{kg}\))} & \textbf{s (\(\frac{kJ}{kg*K}\))} & \textbf{v (\(\frac{m^3}{s}\))}\\
+\hline
+\text{1} & 3.73 & 5° &  Saturated\,Vapor & 366.52 & 1.5987 & .0482\\
+\text{2s} & 13.02 & - & Saturated\,Mixture&388.578&1.5987&-\\
+\text{2} & 13.02 & - & Saturated\,Mixture&395.931&-&-\\
+\text{3} & 13.02 & 50° & Saturated\,Liquid&269.85&-&-\\
+\text{4} & 3.73 & - & Saturated\,Mixture&269.85&-&-\\
+\end{array}
+$$
+
+$$\boxed{q_e=366.52-269.85=96.67\,\frac{kJ}{kg}}$$
+$$\boxed{\dot{m}=\frac{\dot{Q_e}}{q_e}=\frac{6.50\,kW}{96.67\,\frac{kJ}{kg}}=.06724\frac{kg}{s}}$$
+$$\boxed{\dot{W_c}=\dot{m}*(h_2-h_1)=.06724*(395.931-366.52)=1.978\,kW}$$
+$$\boxed{COP_R=\frac{\dot{Q_e}}{\dot{W_c}}=\frac{6.50\,kW}{1.978\,kW}=3.286}$$
+$$\boxed{\dot{Q_c}=\dot{Q_e}+\dot{W_c}=6.50\,kW+1.978\,kW=8.478\,kW}$$
+$$\boxed{\dot{V_1}=\dot{m}v_1=.06724\,\frac{kg}{s}*.0482\frac{m^3}{kg}=.00324\,\frac{m^3}{s}=11.67\,\frac{m^3}{hr}}$$
+
+$$
+\begin{array}{l|c|r}
+\textbf{Performance Quantity} & \textbf{R-134a} & \textbf{R-1234yf}\\
+\hline
+\text{Evaporator Pressure (bar absolute)}&3.626 & 3.73\\
+\text{Condensor Pressure (bar absolute)}& 13.189& 13.02\\
+\text{Refrigeration Effect (kJ/kg)}& 129.20& 96.67\\
+\text{Refrigerant mass flow rate (kg/s)}& .05031& .06724\\
+\text{Compressor discharge enthalpy (kJ/kg)}& 286.22& 395.931\\
+\text{Compressor Power (kW)}& 1.79& 1.978\\
+\text{Cooling COP}& 3.63& 3.286\\
+\text{Condesner heat rejection (kW)}& 8.29& 8.478\\
+\text{Compressor inlet volume flow(\(m^3/h\))}& 10.19& 11.67 \\
+\text{Compressor Pressure Ratio}& 3.64& 3.491\\
+\end{array}
+$$
+
+<br>
+The required refrigerant mass flow rate increases by \(\frac{.06724}{.05031}-1=0.337\), or a 33.7% increase in mass flow rate.<br><br>
+The volumetric flow rate at the inlet increases by \(\frac{11.67}{10.19}-1=.145\), or a 14.5% increase in volumetric flow rate at the inlet.<br><br>
+With a constant compressor speed and volumetric efficiency, \(\frac{V_{d,yf}}{V_{d,134a}}=\frac{\dot{V}_{1,yf}}{\dot{V}_{1,134a}}=\frac{11.67\frac{m^3}{hr}}{10.19\frac{m^3}{hr}}=1.145\), so a 14.5% increase in compressor displacement is necessary to maintain the same cooling capacity.<br><br>
+Compressor power increases by \(\frac{1.978\,kW}{1.79\,kW}-1=0.105\), so it increases by 10.5%.<br><br>
+Cooling COP increases by \(\frac{3.286}{3.63}-1=-.095\), so it decreases by 9.5%.<br><br>
+Condenser heat-rejection rate increases by \(\frac{8.478}{8.29}-1=0.023\), so it increases by 2.3%.<br><br>
+Both operating pressures change, with the low one increasing by \(\frac{3.73}{3.626}-1=0.0287\) and the high one increasing by \(\frac{13.02}{13.189}-1=-0.013\), so the low pressure increases by 2.87% and the high pressure decreases by 1.3%.<br><br>
+The two refrigerants have different chemical makeups, so they require different amounts of energy to compress to a certain level of saturation. The saturation curves look slightly different, which necessitates a slightly different compressor and expansion valve. The different refrigerant causes slightly different levels of compressor power, COP, along with many other values, which in turn, cause the compressor and expansion valve to change slightly.
+<br><br>
 At \(5^\circ\):<br>
 $$h_1=366.52\,\frac{kJ}{kg}$$
 $$s_1=1.5987\,\frac{kJ}{kg*K}$$
@@ -23,35 +70,20 @@ $$h_3=269.85\,\frac{kJ}{kg}$$
 <br>
 At 3.73 bar at the evaporator:
 $$h_4=h_3=269.85\,\frac{kJ}{kg}$$
-$$h_{f, 3.73\,bar}=(207.2563-205.0961)*\frac{.13}{.20}+205.0961=206.500\,\frac{kJ}{kg}$$
-$$h_{g, 3.73\,bar}=(366.8846-365.8287)*\frac{.13}{.20}+365.8287=366.515\,\frac{kJ}{kg}$$
-$$269.85=(1-x_4)*206.500+x_4*366.515$$
+$$h_{f, 3.73\,bar}=(207.2563\,\frac{kJ}{kg}-205.0961\,\frac{kJ}{kg})*\frac{.13}{.20}+205.0961\,\frac{kJ}{kg}=206.500\,\frac{kJ}{kg}$$
+$$h_{g, 3.73\,bar}=(366.8846\,\frac{kJ}{kg}-365.8287\,\frac{kJ}{kg})*\frac{.13}{.20}+365.8287\,\frac{kJ}{kg}=366.515\,\frac{kJ}{kg}$$
+$$269.85\,\frac{kJ}{kg}=(1-x_4)*206.500\,\frac{kJ}{kg}+x_4*366.515\,\frac{kJ}{kg}$$
 $$\boxed{x_4=0.3959}$$
 At the expansion valve:
 $$s_{2s}=s_1=1.5987\,\frac{kJ}{kg*K}$$
-$$s_{f, 13.02\,bar}=(1.2338-1.2309)*\frac{.02}{.20}+1.2309=1.231\,\frac{kJ}{kg*K}$$
-$$s_{g, 13.02\,bar}=(1.6093-1.6092)*\frac{.02}{.20}+1.6092=1.609\,\frac{kJ}{kg*K}$$
-$$1.5987=(1-x_2)*1.231+x_2*1.609$$
+$$s_{f, 13.02\,bar}=(1.2338\,\frac{kJ}{kg*K}-1.2309\,\frac{kJ}{kg*K})*\frac{.02}{.20}+1.2309\,\frac{kJ}{kg*K}=1.231\,\frac{kJ}{kg*K}$$
+$$s_{g, 13.02\,bar}=(1.6093\,\frac{kJ}{kg*K}-1.6092\,\frac{kJ}{kg*K})*\frac{.02}{.20}+1.6092\,\frac{kJ}{kg*K}=1.609\,\frac{kJ}{kg*K}$$
+$$1.5987\,\frac{kJ}{kg*K}=(1-x_2)*1.231\,\frac{kJ}{kg*K}+x_2*1.609\,\frac{kJ}{kg*K}$$
 $$x_2=.9722$$
-$$h_{f,13.02\,bar}=(270.7084-269.7354)*\frac{.02}{.20}+269.7354=269.833\,\frac{kJ}{kg}$$
-$$h_{g,13.02\,bar}=(392.2233-391.9461)*\frac{.02}{.20}+391.9461=391.974\,\frac{kJ}{kg}$$
-$$\boxed{h_{2s}=269.833*(1-.9722)+391.974*.9722=388.578\,\frac{kJ}{kg}}$$
+$$h_{f,13.02\,bar}=(270.7084\,\frac{kJ}{kg}-269.7354\,\frac{kJ}{kg})*\frac{.02}{.20}+269.7354\,\frac{kJ}{kg}=269.833\,\frac{kJ}{kg}$$
+$$h_{g,13.02\,bar}=(392.2233\,\frac{kJ}{kg}-391.9461\,\frac{kJ}{kg})*\frac{.02}{.20}+391.9461\,\frac{kJ}{kg}=391.974\,\frac{kJ}{kg}$$
+$$\boxed{h_{2s}=269.833\,\frac{kJ}{kg}*(1-.9722)+391.974\,\frac{kJ}{kg}*.9722=388.578\,\frac{kJ}{kg}}$$
 <br>
-$$.75=\frac{388.578-366.52}{h_2-366.52}$$
+$$.75=\frac{388.578\,\frac{kJ}{kg}-366.52\,\frac{kJ}{kg}}{h_2-366.52\,\frac{kJ}{kg}}$$
 $$\boxed{h_2=395.931\,\frac{kJ}{kg}}$$
 <br>
-$$\boxed{q_e=366.52-269.85=96.67\,\frac{kJ}{kg}}$$
-$$\boxed{\dot{m}=\frac{\dot{Q_e}}{q_e}=\frac{6.50\,kW}{96.67\,\frac{kJ}{kg}}=.06724\frac{kg}{s}}$$
-$$\boxed{\dot{W_c}=\dot{m}*(h_2-h_1)=.06724*(395.931-366.52)=1.978\,kW}$$
-$$\boxed{COP_R=\frac{\dot{Q_e}}{\dot{W_c}}=\frac{6.50\,kW}{1.978\,kW}=3.286}$$
-$$\boxed{\dot{Q_c}=\dot{Q_e}+\dot{W_c}=6.50\,kW+1.978\,kW=8.478\,kW}$$
-$$\boxed{\dot{V_1}=\dot{m}v_1=.06724\,\frac{kg}{s}*.0482\frac{m^3}{kg}=.00324\,\frac{m^3}{s}=11.67\,\frac{m^3}{hr}}$$
-
-The required refrigerant mass flow rate increases by \(\frac{.06724}{.05031}-1=0.337\), or a 33.7% increase in mass flow rate.<br>
-The volumetric flow rate at the inlet increases by \(\frac{11.67}{10.19}-1=.145\), or a 14.5% increase in volumetric flow rate at the inlet.<br>
-With a constant compressor speed and volumetric efficiency, \(\frac{V_{d,yf}}{V_{d,134a}}=\frac{\dot{V}_{1,yf}}{\dot{V}_{1,134a}}=\frac{11.67\frac{m^3}{hr}}{10.19\frac{m^3}{hr}}=1.145\), so a 14.5% increase in compressor displacement is necessary to maintain the same cooling capacity.<br>
-Compressor power increases by \(\frac{1.978\,kW}{1.79\,kW}-1=0.105\), so it increases by 10.5%.<br>
-Cooling COP increases by \(\frac{3.286}{3.63}-1=-.095\), so it decreases by 9.5%.<br>
-Condenser heat-rejection rate increases by \(\frac{8.478}{8.29}-1=0.023\), so it increases by 2.3%.<br>
-Both operating pressures change, with the low one increasing by \(\frac{3.73}{3.626}-1=0.0287\) and the high one increasing by \(\frac{13.02}{13.189}-1=-0.013\), so the low pressure increases by 2.87% and the high pressure decreases by 1.3%.<br>
-The two refrigerants have different chemical makeups, so they require different amounts of energy 
