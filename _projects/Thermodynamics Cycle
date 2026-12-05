@@ -15,7 +15,7 @@ Compressor Ratio \(r_p=\frac{P_{condensor}}{P_{evaporator}}=\frac{13.02\,bar}{3.
 $$$$
 
 $$
-\begin{array}{l|c|c|c|c|c|r}
+\begin{array}{l|c|c|c|c|c|c}
 \textbf{State} & \textbf{P (bar)} & \textbf{T (°C)}& \textbf{Phase} & \textbf{h (\(\frac{kJ}{kg}\))} & \textbf{s (\(\frac{kJ}{kg*K}\))} & \textbf{v (\(\frac{m^3}{s}\))}\\
 \hline
 \text{1} & 3.73 & 5° &  Saturated\,Vapor & 366.52 & 1.5987 & .0482\\
@@ -25,16 +25,16 @@ $$
 \text{4} & 3.73 & - & Saturated\,Mixture&269.85&-&-\\
 \end{array}
 $$
-
+<br>
 $$\boxed{q_e=366.52-269.85=96.67\,\frac{kJ}{kg}}$$
 $$\boxed{\dot{m}=\frac{\dot{Q_e}}{q_e}=\frac{6.50\,kW}{96.67\,\frac{kJ}{kg}}=.06724\frac{kg}{s}}$$
 $$\boxed{\dot{W_c}=\dot{m}*(h_2-h_1)=.06724*(395.931-366.52)=1.978\,kW}$$
 $$\boxed{COP_R=\frac{\dot{Q_e}}{\dot{W_c}}=\frac{6.50\,kW}{1.978\,kW}=3.286}$$
 $$\boxed{\dot{Q_c}=\dot{Q_e}+\dot{W_c}=6.50\,kW+1.978\,kW=8.478\,kW}$$
 $$\boxed{\dot{V_1}=\dot{m}v_1=.06724\,\frac{kg}{s}*.0482\frac{m^3}{kg}=.00324\,\frac{m^3}{s}=11.67\,\frac{m^3}{hr}}$$
-
+<br>
 $$
-\begin{array}{l|c|r}
+\begin{array}{l|c|c}
 \textbf{Performance Quantity} & \textbf{R-134a} & \textbf{R-1234yf}\\
 \hline
 \text{Evaporator Pressure (bar absolute)}&3.626 & 3.73\\
