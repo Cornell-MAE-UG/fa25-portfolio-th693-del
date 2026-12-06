@@ -1,0 +1,37 @@
+---
+layout: project
+title: System Dynamics of a Piano
+description: Project for Systems Dynamics
+technologies: [MatLab]
+image: /assets/images/pianoactiondiagram.png
+---
+
+For Systems Dynamics class, my group looked at the mechanism in a grand piano and how that relates to system dynamics. I specifically worked on the mechanism of the damper pedal and how that relates to sympathetic resonance. My part of the report is seen below.
+<br><br>
+Damper Pedal<br>
+A damper pedal works by lifting a large damper off of all of the strings, which allows them to resonate more easily. The foot pedal is connected to a piece that contains felt pads that usually sit on the strings, with each felt pad adding damping. The connection between the foot pedal and damper is created by a series of levers and rods. When the foot pedal is pressed, the lever mechanism raises the felt pads from the strings, removing the damping, which allows the string to ring out with their free response. This is similarly modeled previously in the report. However, pressing the pedal also couples all of the strings together, as no damping is able to stop this, so the system becomes much more complicated.
+<br>
+ <img src="{{ '/assets/images/pianoactiondiagram.png' | relative_url }}" alt="Photo of Piano Mechanism" class="inline-image-c" style="height: 400px;">
+Figure 1. [1] Diagram of piano mechanisms.
+<br><br>
+
+Each string is also connected to the soundboard, which connects all of the strings together. When the damper pedal is pressed and the felt pads are raised, each string that is hit sends vibrations through the soundboard to the other strings. The vibrations that it sends contain many different frequencies, following the harmonic frequencies of that string. Each string has many different harmonic frequencies, which can be shown on the magnitude plot of a Bode plot, as shown in the following figure. Each of the peaks shown on the graph below represent a harmonic frequency.
+<br>
+ <img src="{{ '/assets/images/BodePlot.png' | relative_url }}" alt="Photo of Bode Plot" class="inline-image-c" style="height: 250px;">
+Figure 2. [2] Magnitude Bode plot for the F3 Key.
+<br><br>
+
+When the damper pedal is unpressed, these harmonic frequencies matter very little, as they are damped to a point where their magnitude will be below the threshold of hearing. However, when the damper pedal is pressed, the peaks matter much more. The strings will experience sympathetic resonance, where each of the strings that have the same harmonic frequencies will vibrate at that same frequency that is being sent through the soundboard. An F4 key, for example, will have a very similar looking magnitude Bode plot to the above graph, just shifted a little due to having a different fundamental frequency. Each peak on the graph occurs at a multiple of the note’s fundamental frequency, with a larger peak height occurring at smaller multiples. This means that when an F3 key is pressed while the damper pedal is pressed, all strings that have a harmonic frequency that is close to the played note’s frequency will also ring out with that frequency, causing a more vibrant sound. A larger magnitude value on the Bode plot means that the string at that certain frequency will have a larger magnitude ratio, amplifying the amount that it vibrates when that frequency is played.<br>
+Sympathetic resonance also has a Bode plot for phase, where at each resonant frequency, there is a large drop in phase. Each resonating string lags behind more as the difference in frequency between the played and harmonic frequency increases. This causes a delayed bloom in the sound, creating the tonal richness that can be heard in grand pianos. Depending on how close the harmonic frequency of a certain string is to the played frequency, the phase Bode plot will drop around -90 degrees, down to around -180 degrees, then rise back to zero, within about 40 Hz. The slight differences in phase that appear with the different harmonic frequencies cause different levels of constructive and deconstructive interference, which causes the animation in sound that is heard from a grand piano.
+<br>
+As seen in the graph above, each string also has zeros and lower magnitude values at places where there is not a harmonic peak. When a first string is hit that does not have a harmonic frequency similar to a second string, that second string either does not ring out, or does so with a very small magnitude, which causes less muddying of the sound from other frequencies. The amount of energy used for these other strings is negligible compared to the amount going into other strings with similar harmonic frequencies, so the other strings do not act as dampers for sympathetic resonance.
+
+<br><br>
+References<br>
+[1] https://www.pianote.com/blog/how-pianos-work/<br>
+Ramesz, O. (n.d.). Diagram of the action mechanism behind a single key. In pianote. Retrieved December
+4, 2026, from https://www.pianote.com/blog/how-pianos-work/<br><br>
+[2] https://pub.dega-akustik.de/ICA2019/data/articles/001474.pdf<br>
+Tan, J. J., Kohlrausch, A., & Hornikx, M. (2019). Ramesz, O. (n.d.). The power spectra (expressed in dB
+SPL) for key 33 (F3) for both NP and UC playing conditions. In Sympathetic vibration in a
+piano. Retrieved December 4, 2026, from https://pub.dega-akustik.de/ICA2019/data/articles/001474.pdf
