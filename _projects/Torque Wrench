@@ -11,6 +11,7 @@ Base Design:<br>
 
 Hand Calculations:<br>
 
+The hand calculations use beam theory to find the displacement and the max stress.<br><br>
 
 Displacement =
 
@@ -34,7 +35,7 @@ Max_stress=96156 psi<br>
 
 <img src="{{ '/assets/images/Drawing 1.png' | relative_url }}" alt="CAD Model" class="inline-image-c" style="height: 400px;"><br>
 
-I used Tool steel, molybdenum alloy, AISI M46 (high speed) for the torque wrench. It has a Young's Modulus of \(31.9*10^6\) psi and a yield strength of \(368*10^6\) psi, and a Poisson's Ratio of \(0.285\). The fracture toughness is \(14.5*10^3\) psi \(\sqrt{in}\)<br><br>
+I used Tool steel, molybdenum alloy, AISI M46 (high speed) for the torque wrench. It has a Young's Modulus of \(31.9*10^6\) psi and a yield strength of \(368*10^6\) psi, and a Poisson's Ratio of \(0.285\). The fracture toughness is \(14.5*10^3\) psi \(\sqrt{in}\). This material was chosen using the material index calculation that we did in class, while also keeping a relatively high Young's Modulus and yield strength. Based on the hand calculations, this design meets all the requirements.<br><br>
 
 <img src="{{ '/assets/images/Displacement.png' | relative_url }}" alt="FEM Displacement" class="inline-image-c" style="height: 400px;"><br>
 Displacement condition of the FEM. Yellow faces show where displacmenet is set to zero.<br><br>
