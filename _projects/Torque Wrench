@@ -2,8 +2,105 @@
 layout: project
 title: Torque Wrench
 description: Design Project for Mechanics of Materials Class
-technologies: [Ansys Mechanical, Fusion]
+technologies: [Ansys Mechanical, Onshape]
 image: /assets/images/TorqueWrench.png
 ---
 
-Torque Wrench analysis
+Torque Wrench analysis<br>
+Base Design:<br>
+
+Hand Calculations:<br>
+
+
+Displacement =
+
+    0.4214 in.
+
+<br>
+max_stress =
+
+   35556.0 psi
+
+<br><br>
+
+FEM Analysis:<br>
+Displacment=.4667 in.<br>
+Max_stress=96156 psi<br>
+
+<img src="{{ '/assets/images/BaselineTorqueWrench.png' | relative_url }}" alt="FEM Analysis of Basleine Torque Wrench, Stress visualization" class="inline-image-c" style="height: 400px;">
+
+ The max stresses are very different, with the FEM value being about 2.5 times the value of the hand calculation. The difference in max stress comes as there are sharp corners in the FEM analysis, so there is a much larger stress value there than what we modeled to happen. We get rid of this by filleting some of the edges.
+ The two displacements are very close, being about 10% off from one another. They probably differ a little due to the previously mentioned sharp corners, the mesh not being exact, and approximations that were made in the hand calculation.
+
+<img src="{{ '/assets/images/Drawing 1.png' | relative_url }}" alt="CAD Model" class="inline-image-c" style="height: 400px;"><br>
+
+I used Tool steel, molybdenum alloy, AISI M46 (high speed) for the torque wrench. It has a Young's Modulus of \(31.9*10^6\) psi and a yield strength of \(368*10^6\) psi, and a Poisson's Ratio of \(0.285\). The fracture toughness is \(14.5*10^3\) psi \(\sqrt{in}\)<br><br>
+
+<img src="{{ '/assets/images/Displacement.png' | relative_url }}" alt="FEM Displacement" class="inline-image-c" style="height: 400px;"><br>
+Displacement condition of the FEM. Yellow faces show where displacmenet is set to zero.<br><br>
+<img src="{{ '/assets/images/Force.png' | relative_url }}" alt="FEM Force" class="inline-image-c" style="height: 400px;"><br>
+Force Condition of the FEM. The red face shows how the force is applied in a certain direction, which applies the moment.<br><br>
+
+<img src="{{ '/assets/images/FullContour.png' | relative_url }}" alt="Full Contour Plot" class="inline-image-c" style="height: 400px;"><br>
+Contour plot of the entire torque wrench<br><br>
+<img src="{{ '/assets/images/ZoomContour.png' | relative_url }}" alt="FEM Force" class="inline-image-c" style="height: 400px;"><br>
+Contour plot zoomed into where the max and min stresses occur<br><br>
+
+The max normal stress that is found by the FEM is 67744 psi, which is about ten times higher than the hand calculation value of 6400 psi. While the fillets that I added probably helped, I can probably do more to reduce this stress at corners that makes the value so much higher in the FEM analysis. The max displacement of the torque wrench is 1.287 inches as found in the FEM, which is about 25% higher than the value of 1.0031 inches found in the hand calculation. The stress is much lower than the maximum found in the baseline analysis, and the displacement meets the required condition, unlike in the baseline.<br><br>
+
+This torque wrench would weigh 15.76 lbs, costing $82.95 for the material. It is recyclable. For machinability, it has limited use for both metal cold and hot forming, but is unsuitable for the rest of the processing properties. It is not susceptible to stress corrsion cracking.
+
+<br><br>
+Some other possible factors would be different crack sizes and the safety factors associated with those, machining costs associated with how complex the design is, and how tough the material is to work with, the color of the material, and if people or companies would want to paint it, and how easy and comfortable it is to hold while applying enough force.<br><br>
+
+To fully design, cost, and manufacture a torque wrench, I would need to get the material from some supplier, then learn the process on how I would go about machining it. I would assume for a simple design like this, a lot could be done through CNC milling, which would be a skill I would need to learn. To cost the torque wrench, it would be the material cost plus the cost of the machine being used and electricity that goes along with it.<br><br>
+
+Assuming this part can mostly just be milled out or cut out, I would go look for some sort of metal workshop that has these types of tools in it, preferably a shop using CNC tools. I would go ask to be taught how to use all of those tools and for them to run me through constructing one of these torque wrenches, and to guide me through the skills needed for that.<br><br>
+
+Engineering problems evolve over time as needs change and technologies evolve. Being able to keep learning throughout a lifetime is essential as it helps us to keep up with these changes and keep evolving with them. When needs and technologies surpass us, we become obsolete, which removes the need for us, with that need being moved to a different person. Continuous learinng is something that I know I will keep needing and something that I look forward to dealing with, as learning new things is fun, and helps us to grow. I would like to keep learning how to do different things throughout my career and life.
+
+
+
+
+{% comment %}
+<br><br><br><br><br><br><br><br>
+Volume =
+
+   56.3203
+<br>
+
+Displacement =
+
+    1.0031 in.
+<br>
+
+max_stress =
+
+        6400 psi
+<br>
+
+X =
+
+   57.5000
+
+<br>
+X_s =
+
+   24.2188
+<br>
+
+x_k =
+
+    5.7064
+<br>
+
+Weight =
+
+   15.7697
+<br>
+
+Cost =
+
+   82.9486
+<br>
+{% endcomment %}
